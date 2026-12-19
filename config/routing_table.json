@@ -1,0 +1,281 @@
+{
+  "comment": "刑事辩护助手路由表。route.py 依据本表执行结构化路由：罪名→辩点/知识文件/类案库，阶段→模块/脚本/模板，案件特征→跨专业知识库/分析器，任务关键词→处理路径。修改本表即可调整路由，无需改动 route.py。",
+  "crimes": {
+    "诈骗罪": {
+      "defense_points": [
+        "否定非法占有目的：有履约意愿/能力、资金用于正常经营、积极还款或持续付息",
+        "民事欺诈界限：存在真实交易基础、部分履行、市场风险告知不足",
+        "数额扣减：已归还本金/利息、交付实物价值、复投重复计算部分应扣除",
+        "从犯地位：仅领取固定工资、未参与分赃的普通员工可争取从犯"
+      ],
+      "deep_references": ["references/24_高发罪名辩护精要.md", "references/29_高发罪名辩护词段落库.md"],
+      "case_library": "case-library/诈骗罪",
+      "case_reference": "references/71_刑事审判参考_侵犯财产罪.md",
+      "case_reference_category": "侵犯财产罪",
+      "evidence_checklist": "references/34_高发罪名证据审查清单.md"
+    },
+    "盗窃罪": {
+      "defense_points": [
+        "否定\"秘密窃取\"：当着面取走财物可能构成抢夺而非盗窃",
+        "数额审查：价格认定基准日/成新率/折旧率不合理可申请重新鉴定",
+        "\"户\"的认定：经营与住所混用且盗窃经营财物，可能不构成入户盗窃",
+        "扒窃认定：财物不在被害人贴身控制范围内可能不构成扒窃"
+      ],
+      "deep_references": ["references/24_高发罪名辩护精要.md", "references/29_高发罪名辩护词段落库.md"],
+      "case_library": "case-library/盗窃罪",
+      "case_reference": "references/71_刑事审判参考_侵犯财产罪.md",
+      "case_reference_category": "侵犯财产罪",
+      "evidence_checklist": "references/34_高发罪名证据审查清单.md"
+    },
+    "帮信罪": {
+      "defense_points": [
+        "否定\"明知\"：证明确实不知被帮助对象犯罪、交易方式无异常、存在合理信赖",
+        "金额扣减：非犯罪资金流水应扣除、多张银行卡避免重复计算",
+        "与上游共犯界限：仅概括性明知无具体通谋的，一般认定为帮信罪",
+        "情节边界：刚达20万/1张卡/初犯偶犯/认罪认罚，可争取相对不起诉"
+      ],
+      "deep_references": ["references/24_高发罪名辩护精要.md", "references/29_高发罪名辩护词段落库.md"],
+      "case_library": "case-library/帮信罪",
+      "case_reference": "references/72_刑事审判参考_其他罪名.md",
+      "case_reference_category": "其他罪名",
+      "evidence_checklist": "references/34_高发罪名证据审查清单.md"
+    },
+    "掩隐罪": {
+      "defense_points": [
+        "否定\"明知\"：有合法来源凭证、交易价格合理、在正规场所交易",
+        "上游犯罪审查：上游不构成犯罪则无犯罪所得；无法查实时认定困难",
+        "与帮信罪界限：上游既遂后转移套现→掩隐罪；既遂前提供帮助→帮信罪",
+        "此罪彼罪：行为主要发生在诈骗既遂前的，应争取认定为帮信罪（量刑更轻）"
+      ],
+      "deep_references": ["references/24_高发罪名辩护精要.md", "references/29_高发罪名辩护词段落库.md"],
+      "case_library": "case-library/掩隐罪",
+      "case_reference": "references/71_刑事审判参考_侵犯财产罪.md",
+      "case_reference_category": "侵犯财产罪",
+      "evidence_checklist": "references/34_高发罪名证据审查清单.md"
+    },
+    "危险驾驶罪": {
+      "defense_points": [
+        "血样程序违法：含醇消毒液污染、非医护人员提取、封装程序瑕疵→可排除鉴定意见",
+        "\"道路\"认定：封闭小区、私人停车场内挪车可能不构成\"道路\"",
+        "\"机动车\"认定：超标电动车是否属机动车存在争议，可主张出罪",
+        "浙江省特别标准：酒精含量100mg/100ml以下不移送；170以下可不起诉或免刑"
+      ],
+      "deep_references": ["references/24_高发罪名辩护精要.md", "references/29_高发罪名辩护词段落库.md"],
+      "case_library": "case-library/危险驾驶罪",
+      "case_reference": "references/72_刑事审判参考_其他罪名.md",
+      "case_reference_category": "危害公共安全罪",
+      "evidence_checklist": "references/34_高发罪名证据审查清单.md"
+    },
+    "虚开增值税专用发票罪": {
+      "defense_points": [
+        "2024年司法解释：无骗税目的且未造成税款损失不构成犯罪",
+        "真实交易基础：挂靠、代开有真实货物/服务交易的，可能不构成犯罪",
+        "税款损失审查：环开对开未造成税款流失、及时补缴可主张无罪",
+        "数额扣减：未申报抵扣部分不计入犯罪数额，部分真实应区分"
+      ],
+      "deep_references": ["references/24_高发罪名辩护精要.md", "references/29_高发罪名辩护词段落库.md"],
+      "case_library": "case-library/虚开增值税专用发票罪",
+      "case_reference": "references/71_刑事审判参考_破坏社会主义市场经济秩序罪.md",
+      "case_reference_category": "破坏社会主义市场经济秩序罪",
+      "evidence_checklist": "references/34_高发罪名证据审查清单.md"
+    },
+    "抢劫罪": {
+      "defense_points": [],
+      "deep_references": ["references/24_高发罪名辩护精要.md", "references/29_高发罪名辩护词段落库.md"],
+      "case_library": "case-library/抢劫罪",
+      "case_reference": "references/71_刑事审判参考_侵犯财产罪.md",
+      "case_reference_category": "侵犯财产罪",
+      "evidence_checklist": "references/34_高发罪名证据审查清单.md"
+    },
+    "故意伤害罪": {
+      "defense_points": [],
+      "deep_references": ["references/24_高发罪名辩护精要.md", "references/29_高发罪名辩护词段落库.md"],
+      "case_library": "case-library/故意伤害罪",
+      "case_reference": "references/71_刑事审判参考_侵犯公民人身权利、民主权利罪.md",
+      "case_reference_category": "侵犯公民人身权利、民主权利罪",
+      "evidence_checklist": "references/34_高发罪名证据审查清单.md"
+    },
+    "强奸罪": {
+      "defense_points": [],
+      "deep_references": ["references/24_高发罪名辩护精要.md", "references/29_高发罪名辩护词段落库.md"],
+      "case_library": "case-library/强奸罪",
+      "case_reference": "references/71_刑事审判参考_侵犯公民人身权利、民主权利罪.md",
+      "case_reference_category": "性犯罪",
+      "evidence_checklist": "references/34_高发罪名证据审查清单.md"
+    },
+    "交通肇事罪": {
+      "defense_points": [],
+      "deep_references": ["references/24_高发罪名辩护精要.md", "references/29_高发罪名辩护词段落库.md"],
+      "case_library": "case-library/交通肇事罪",
+      "case_reference": "references/72_刑事审判参考_其他罪名.md",
+      "case_reference_category": "危害公共安全罪",
+      "evidence_checklist": "references/34_高发罪名证据审查清单.md"
+    },
+    "开设赌场罪": {
+      "defense_points": [],
+      "deep_references": ["references/24_高发罪名辩护精要.md", "references/29_高发罪名辩护词段落库.md"],
+      "case_library": "case-library/开设赌场罪",
+      "case_reference": "references/72_刑事审判参考_其他罪名.md",
+      "case_reference_category": "其他罪名",
+      "evidence_checklist": "references/34_高发罪名证据审查清单.md"
+    },
+    "非法经营罪": {
+      "defense_points": [],
+      "deep_references": ["references/24_高发罪名辩护精要.md", "references/29_高发罪名辩护词段落库.md"],
+      "case_library": "case-library/非法经营罪",
+      "case_reference": "references/71_刑事审判参考_破坏社会主义市场经济秩序罪.md",
+      "case_reference_category": "破坏社会主义市场经济秩序罪",
+      "evidence_checklist": "references/34_高发罪名证据审查清单.md"
+    }
+  },
+  "stages": {
+    "立案": {
+      "modules": "M00 立项建档 → 案件记忆创建 → M01 案情梳理 → M01-A 程序期限 → M02 辩护策略 → M03 委托手续",
+      "scripts": ["scripts/init_case_workspace.py", "scripts/case_memory.py --action create", "scripts/deadline_calculator.py", "scripts/batch_generate_docs.py"],
+      "templates": ["templates/委托手续/（公函、介绍信、授权委托书、委托合同、风险告知书）"],
+      "notes": "委托手续优先调用 criminal-defense-documents skill"
+    },
+    "侦查": {
+      "modules": "M04 会见（M04-A 接待笔录/权利告知）→ M05 取保/法律意见 → M05-C 变更强制措施 → M19 羁押必要性审查",
+      "scripts": ["scripts/deadline_calculator.py"],
+      "templates": ["templates/侦查阶段文书/会见笔录.docx", "templates/侦查阶段文书/取保候审申请书.docx", "templates/侦查阶段文书/不予批准逮捕申请书.docx", "templates/侦查阶段文书/许可会见犯罪嫌疑人申请书.doc", "templates/侦查阶段文书/要求听取律师意见的函.doc", "templates/侦查阶段文书/向被害人方调查取证申请书.doc"],
+      "notes": "国安/恐暴案件会见需许可；批捕期间、侦查终结前应递交要求听取律师意见的函"
+    },
+    "审查起诉": {
+      "modules": "M04 阅卷/会见 → M13-A 案卷OCR → M13-B 电子数据分析 → 前置强制检索 → M06 律师意见书 → M06-B 不起诉意见 → M11 认罪认罚协商 → M26 刑事和解/赔偿谅解",
+      "scripts": ["scripts/ocr_evidence_extractor.py", "scripts/paddleocr_vl.py", "scripts/pre_generation_research.py", "scripts/sentencing_calculator.py"],
+      "templates": ["templates/审查起诉阶段文书/审查起诉阶段法律意见书.docx", "templates/审查起诉阶段文书/阅卷笔录.docx"],
+      "notes": "所有文书生成前必须完成前置强制双源检索"
+    },
+    "审判": {
+      "modules": "M07 庭前准备（M07-A 庭审发问、M07-B 程序性申请）→ 前置强制检索 → M14 质证意见 → M08 辩护词 → 庭审 → M20 量刑辩护意见书",
+      "scripts": ["scripts/pre_generation_research.py", "word_generator.py", "scripts/evidence_objection_generator.py", "scripts/merge_court_documents.py"],
+      "templates": ["templates/审判阶段文书/开庭材料.docx", "templates/审判阶段文书/通知证人出庭申请书.doc"],
+      "notes": "发问提纲开放→封闭两段式；质证点按致命/重大/量刑/程序四级分级"
+    },
+    "二审": {
+      "modules": "M09 上诉状 → 二审辩护",
+      "scripts": ["word_generator.py"],
+      "templates": [],
+      "notes": "上诉期限：判决 10 日、裁定 5 日——以 deadline_calculator.py 计算为准"
+    },
+    "再审": {
+      "modules": "M10 再审申诉",
+      "scripts": ["word_generator.py", "scripts/compare_versions.py"],
+      "templates": [],
+      "notes": ""
+    },
+    "执行": {
+      "modules": "M12 执行阶段法律服务 → 输出申请书.docx",
+      "scripts": ["word_generator.py"],
+      "templates": [],
+      "notes": ""
+    },
+    "结案": {
+      "modules": "M29 结案归档与复盘总结 → 案件记忆归档",
+      "scripts": ["scripts/archive_case.py", "scripts/case_memory.py --action update --status 已结案"],
+      "templates": [],
+      "notes": ""
+    }
+  },
+  "evidence_routes": [
+    {
+      "keywords": ["审计", "司法会计", "资金流向", "涉案金额", "流水"],
+      "load": ["references/cross-disciplinary/司法会计与财务.md"],
+      "analyzers": ["scripts/bank_statement_analyzer.py"],
+      "checklist": "references/34_高发罪名证据审查清单.md",
+      "note": "仅用于审查/质证/发问，实体争议转专家辅助人程序（刑诉法第197条）"
+    },
+    {
+      "keywords": ["伤情", "死亡原因", "成伤机制", "法医学"],
+      "load": ["references/cross-disciplinary/法医学.md"],
+      "analyzers": [],
+      "checklist": "references/34_高发罪名证据审查清单.md",
+      "note": "仅用于审查/质证/发问，实体争议转专家辅助人程序（刑诉法第197条）"
+    },
+    {
+      "keywords": ["精神病", "刑事责任能力", "供述自愿性", "辨认可靠性", "心理学"],
+      "load": ["references/cross-disciplinary/司法精神病与心理学.md"],
+      "analyzers": [],
+      "checklist": "references/34_高发罪名证据审查清单.md",
+      "note": "仅用于审查/质证/发问，实体争议转专家辅助人程序（刑诉法第197条）"
+    }
+  ],
+  "task_routes": [
+    {
+      "keywords": ["委托", "办手续", "签委托", "新案子要签合同"],
+      "route": "优先调用 criminal-defense-documents skill（5份委托手续完整流程）；或 scripts/batch_generate_docs.py 批量生成",
+      "modules": "M03"
+    },
+    {
+      "keywords": ["ocr", "扫描", "阅卷转换", "拍照件"],
+      "route": "清晰件 → scripts/ocr_evidence_extractor.py（本地，自动识别证据类型并分发专项分析器）；复杂版面/表格/手写体 → scripts/paddleocr_vl.py（云端 PaddleOCR-VL-1.6）",
+      "modules": "M13-A"
+    },
+    {
+      "keywords": ["检索", "法条", "法规", "司法解释"],
+      "route": "query_laws.py（双库3982部，search/content/read/categories）；生成文书前的强制检索 → scripts/pre_generation_research.py（中国法律资源库/元典open新平台）",
+      "modules": "M16"
+    },
+    {
+      "keywords": ["类案", "判例", "指导案例", "刑事审判参考"],
+      "route": "case-library/<罪名>/ + references/70-72 刑事审判参考（1118个指导案例，按罪名分类）",
+      "modules": "M17"
+    },
+    {
+      "keywords": ["文书", "辩护词", "申请书", "意见书", "上诉状", "函"],
+      "route": "流水线：pre_generation_research.py 强制检索 → word_generator.py（模板优先+9维质检+自动页眉页脚）→ compliance_guard.py 定稿确认 → save_formal_doc.py 命名归档",
+      "modules": "M05-M12"
+    },
+    {
+      "keywords": ["量刑", "判多久", "刑期"],
+      "route": "scripts/sentencing_calculator.py + references/35_浙江省量刑计算规则.md",
+      "modules": "M20"
+    },
+    {
+      "keywords": ["期限", "deadline", "到期", "还有多少天"],
+      "route": "scripts/deadline_calculator.py（取保/批捕/审查起诉/上诉全节点）",
+      "modules": "M01-A"
+    },
+    {
+      "keywords": ["案件分析", "判决预测", "能判什么结果"],
+      "route": "三段论分析（大前提法条→小前提四要件→结论）+ scripts/case_outcome_predictor.py 类案比对",
+      "modules": "M17"
+    },
+    {
+      "keywords": ["取保", "羁押必要性", "变更强制措施", "不予批捕"],
+      "route": "templates/侦查阶段文书/ 对应模板 + word_generator.py 生成；期限用 deadline_calculator.py 核对",
+      "modules": "M05/M05-C/M19"
+    },
+    {
+      "keywords": ["质证", "证据审查", "非法证据排除"],
+      "route": "references/30_证据规则精要.md + references/26_非法证据排除申请专项规则.md + scripts/evidence_objection_generator.py",
+      "modules": "M14"
+    },
+    {
+      "keywords": ["发问", "庭审提纲", "庭前会议"],
+      "route": "references/36_庭审发问问题库.md + references/07_庭前准备与庭审提纲规则.md + references/27_庭前会议专项规则.md",
+      "modules": "M07/M07-A"
+    },
+    {
+      "keywords": ["和解", "赔偿", "谅解", "退赃"],
+      "route": "references/44_刑事和解与赔偿谅解专项规则.md",
+      "modules": "M26"
+    },
+    {
+      "keywords": ["归档", "结案", "复盘"],
+      "route": "scripts/archive_case.py + scripts/case_memory.py --action update --status 已结案",
+      "modules": "M29"
+    },
+    {
+      "keywords": ["可视化", "时间轴", "关系图", "图表"],
+      "route": "scripts/case_timeline_analyzer.py / case_relationship_graph.py / generate_chart.py / visualization_generator.py",
+      "modules": "M13/M22"
+    },
+    {
+      "keywords": ["客户", "进度报告", "家属沟通"],
+      "route": "scripts/client_progress_report.py + references/45_客户沟通与进度报告规则.md",
+      "modules": "M27"
+    }
+  ]
+}

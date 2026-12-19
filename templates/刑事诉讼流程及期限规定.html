@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刑事案件诉讼流程及期限规定</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+        
+        .header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .lawyer-info {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 15px 30px;
+            display: inline-flex;
+            gap: 40px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .lawyer-info-item {
+            text-align: center;
+        }
+        
+        .lawyer-info-item .label {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+        
+        .lawyer-info-item .value {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        /* 流程图主体 */
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .phase {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            position: relative;
+        }
+        
+        .phase-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #e8e8e8;
+        }
+        
+        .phase-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .phase-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .phase-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* 阶段颜色 */
+        .phase-1 .phase-number { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .phase-2 .phase-number { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .phase-3 .phase-number { background: linear-gradient(135deg, #27ae60, #229954); }
+        .phase-4 .phase-number { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .phase-5 .phase-number { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        
+        .phase-1 .phase-header { border-bottom-color: #e74c3c; }
+        .phase-2 .phase-header { border-bottom-color: #3498db; }
+        .phase-3 .phase-header { border-bottom-color: #27ae60; }
+        .phase-4 .phase-header { border-bottom-color: #9b59b6; }
+        .phase-5 .phase-header { border-bottom-color: #f39c12; }
+        
+        /* 流程步骤 */
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 280px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .step:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .phase-1 .step { border-left-color: #e74c3c; }
+        .phase-2 .step { border-left-color: #3498db; }
+        .phase-3 .step { border-left-color: #27ae60; }
+        .phase-4 .step { border-left-color: #9b59b6; }
+        .phase-5 .step { border-left-color: #f39c12; }
+        
+        .step-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .step-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        
+        .phase-1 .step-icon { background: #e74c3c; }
+        .phase-2 .step-icon { background: #3498db; }
+        .phase-3 .step-icon { background: #27ae60; }
+        .phase-4 .step-icon { background: #9b59b6; }
+        .phase-5 .step-icon { background: #f39c12; }
+        
+        .step-content {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .time-limit {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 8px;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .time-limit.urgent {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+        
+        .law-ref {
+            display: inline-block;
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        
+        /* 连接箭头 */
+        .arrow-down {
+            text-align: center;
+            font-size: 40px;
+            color: rgba(255,255,255,0.8);
+            margin: 10px 0;
+        }
+        
+        /* 时间线 */
+        .timeline {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        
+        .timeline h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #333;
+            border-left: 4px solid #2c3e50;
+            padding-left: 15px;
+        }
+        
+        .timeline-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        
+        .timeline-table th {
+            background: #34495e;
+            color: #fff;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .timeline-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .timeline-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .timeline-table tr:hover {
+            background: #e8f4f8;
+        }
+        
+        /* 提示框 */
+        .tips {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+            color: #fff;
+        }
+        
+        .tips h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .tips ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tips li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .tips li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* 图例 */
+        .legend {
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        
+        .legend h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .lawyer-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .step {
+                min-width: 100%;
+            }
+            
+            .timeline-table {
+                font-size: 12px;
+            }
+            
+            .timeline-table th,
+            .timeline-table td {
+                padding: 8px 10px;
+            }
+        }
+        
+        /* 打印优化 */
+        @media print {
+            body {
+                background: #fff;
+            }
+            
+            .phase {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+            
+            .arrow-down {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>刑事案件诉讼流程及期限规定</h1>
+            <div class="subtitle">根据《中华人民共和国刑事诉讼法》及相关司法解释制作</div>
+            
+            <div class="lawyer-info">
+                <div class="lawyer-info-item">
+                    <div class="label">制作律师</div>
+                    <div class="value">张某</div>
+                </div>
+                <div class="lawyer-info-item">
+                    <div class="label">执业机构</div>
+                    <div class="value">某律师事务所</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flowchart">
+            <!-- 第一阶段：侦查阶段 -->
+            <div class="phase phase-1">
+                <div class="phase-header">
+                    <div class="phase-number">1</div>
+                    <div>
+                        <div class="phase-title">侦查阶段</div>
+                        <div class="phase-subtitle">公安机关/检察院侦查部门</div>
+                    </div>
+                </div>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">1</span>
+                            立案
+                        </div>
+                        <div class="step-content">
+                            接受报案、控告、举报或自首材料，进行审查后决定是否立案。
+                            <br>
+                            <span class="law-ref">刑诉法第112条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">2</span>
+                            强制措施
+                        </div>
+                        <div class="step-content">
+                            <strong>拘留：</strong>一般3日+提请批捕7日=10日
+                            <br>
+                            <strong>延长：</strong>特殊情况可延长1-4日
+                            <br>
+                            <strong>流窜/多次/结伙作案：</strong>可延长至30日+7日=37日
+                            <br>
+                            <span class="time-limit urgent">拘留期限：最长37日</span>
+                            <br>
+                            <span class="law-ref">刑诉法第91条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">3</span>
+                            逮捕后侦查羁押
+                        </div>
+                        <div class="step-content">
+                            <strong>一般案件：</strong>2个月
+                            <br>
+                            <strong>案情复杂：</strong>延长1个月（上级检察院批准）
+                            <br>
+                            <strong>重大复杂：</strong>再延长2个月（省检察院批准）
+                            <br>
+                            <strong>可能判10年以上：</strong>再延长2个月（省检察院批准）
+                            <br>
+                            <span class="time-limit urgent">侦查羁押期限：最长7个月</span>
+                            <br>
+                            <span class="law-ref">刑诉法第156-159条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">4</span>
+                            取保候审/监视居住
+                        </div>
+                        <div class="step-content">
+                            <strong>取保候审：</strong>最长12个月
+                            <br>
+                            <strong>监视居住：</strong>最长6个月
+                            <br>
+                            <span class="law-ref">刑诉法第79条</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow-down">↓</div>
+            
+            <!-- 第二阶段：审查起诉阶段 -->
+            <div class="phase phase-2">
+                <div class="phase-header">
+                    <div class="phase-number">2</div>
+                    <div>
+                        <div class="phase-title">审查起诉阶段</div>
+                        <div class="phase-subtitle">人民检察院</div>
+                    </div>
+                </div>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">1</span>
+                            审查起诉
+                        </div>
+                        <div class="step-content">
+                            <strong>一般案件：</strong>1个月
+                            <br>
+                            <strong>重大复杂案件：</strong>延长15日
+                            <br>
+                            <span class="time-limit">审查起诉期限：1-1.5个月</span>
+                            <br>
+                            <span class="law-ref">刑诉法第172条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">2</span>
+                            补充侦查
+                        </div>
+                        <div class="step-content">
+                            <strong>补充侦查期限：</strong>每次1个月
+                            <br>
+                            <strong>次数限制：</strong>以2次为限
+                            <br>
+                            <strong>补充后重新计算审查起诉期限</strong>
+                            <br>
+                            <span class="time-limit">补充侦查期限：每次1个月，限2次</span>
+                            <br>
+                            <span class="law-ref">刑诉法第175条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">3</span>
+                            不起诉决定
+                        </div>
+                        <div class="step-content">
+                            <strong>法定不起诉：</strong>刑诉法第16条规定情形
+                            <br>
+                            <strong>酌定不起诉：</strong>犯罪情节轻微
+                            <br>
+                            <strong>证据不足不起诉：</strong>补充侦查后仍证据不足
+                            <br>
+                            <span class="law-ref">刑诉法第177-178条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">4</span>
+                            提起公诉
+                        </div>
+                        <div class="step-content">
+                            检察院认为犯罪事实查清，证据确实充分，依法应当追究刑事责任的，向法院提起公诉。
+                            <br>
+                            <span class="law-ref">刑诉法第176条</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow-down">↓</div>
+            
+            <!-- 第三阶段：一审审判阶段 -->
+            <div class="phase phase-3">
+                <div class="phase-header">
+                    <div class="phase-number">3</div>
+                    <div>
+                        <div class="phase-title">一审审判阶段</div>
+                        <div class="phase-subtitle">人民法院</div>
+                    </div>
+                </div>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">1</span>
+                            普通程序审理期限
+                        </div>
+                        <div class="step-content">
+                            <strong>一般案件：</strong>2-3个月
+                            <br>
+                            <strong>可能判处死刑/附带民事诉讼/特殊情形：</strong>延长3个月（上级法院批准）
+                            <br>
+                            <strong>特殊情况还需延长：</strong>报请最高人民法院批准
+                            <br>
+                            <span class="time-limit">一审期限：一般3-6个月</span>
+                            <br>
+                            <span class="law-ref">刑诉法第208条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">2</span>
+                            简易程序
+                        </div>
+                        <div class="step-content">
+                            <strong>审理期限：</strong>20日
+                            <br>
+                            <strong>可能判处有期徒刑超过3年的：</strong>延长至1.5个月
+                            <br>
+                            <span class="time-limit">简易程序：20日-1.5个月</span>
+                            <br>
+                            <span class="law-ref">刑诉法第220条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">3</span>
+                            速裁程序
+                        </div>
+                        <div class="step-content">
+                            <strong>审理期限：</strong>10日
+                            <br>
+                            <strong>可能判处有期徒刑超过1年的：</strong>延长至15日
+                            <br>
+                            <span class="time-limit">速裁程序：10-15日</span>
+                            <br>
+                            <span class="law-ref">刑诉法第225条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">4</span>
+                            庭前会议
+                        </div>
+                        <div class="step-content">
+                            在开庭前召开，就管辖、回避、非法证据排除、举证质证方式等问题了解情况、听取意见。
+                            <br>
+                            <span class="law-ref">刑诉法解释第226-230条</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow-down">↓</div>
+            
+            <!-- 第四阶段：二审阶段 -->
+            <div class="phase phase-4">
+                <div class="phase-header">
+                    <div class="phase-number">4</div>
+                    <div>
+                        <div class="phase-title">二审阶段</div>
+                        <div class="phase-subtitle">上诉/抗诉</div>
+                    </div>
+                </div>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">1</span>
+                            上诉/抗诉期限
+                        </div>
+                        <div class="step-content">
+                            <strong>判决：</strong>10日
+                            <br>
+                            <strong>裁定：</strong>5日
+                            <br>
+                            <strong>起算：</strong>从接到判决书、裁定书的第二日起算
+                            <br>
+                            <span class="time-limit urgent">上诉期限：判决10日/裁定5日</span>
+                            <br>
+                            <span class="law-ref">刑诉法第230条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">2</span>
+                            二审审理期限
+                        </div>
+                        <div class="step-content">
+                            <strong>一般案件：</strong>2个月
+                            <br>
+                            <strong>可能判处死刑/附带民事诉讼/特殊情形：</strong>延长2个月（省高院批准）
+                            <br>
+                            <strong>特殊情况还需延长：</strong>报请最高人民法院批准
+                            <br>
+                            <span class="time-limit">二审期限：2-4个月</span>
+                            <br>
+                            <span class="law-ref">刑诉法第243条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">3</span>
+                            二审结果
+                        </div>
+                        <div class="step-content">
+                            <strong>维持原判：</strong>驳回上诉/抗诉
+                            <br>
+                            <strong>改判：</strong>适用法律错误或量刑不当
+                            <br>
+                            <strong>发回重审：</strong>事实不清、证据不足或程序严重违法
+                            <br>
+                            <span class="law-ref">刑诉法第236条</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow-down">↓</div>
+            
+            <!-- 第五阶段：再审阶段 -->
+            <div class="phase phase-5">
+                <div class="phase-header">
+                    <div class="phase-number">5</div>
+                    <div>
+                        <div class="phase-title">再审/申诉阶段</div>
+                        <div class="phase-subtitle">审判监督程序</div>
+                    </div>
+                </div>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">1</span>
+                            申诉期限
+                        </div>
+                        <div class="step-content">
+                            <strong>向法院申诉：</strong>刑罚执行完毕后2年内
+                            <br>
+                            <strong>向检察院申诉：</strong>无时间限制
+                            <br>
+                            <strong>超过2年的特殊情形：</strong>可能宣告无罪/原审被告人曾提出申诉未受理/疑难复杂重大案件
+                            <br>
+                            <span class="time-limit">申诉期限：一般2年（特殊除外）</span>
+                            <br>
+                            <span class="law-ref">刑诉法解释第453条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">2</span>
+                            再审审理期限
+                        </div>
+                        <div class="step-content">
+                            <strong>作出再审决定之日起：</strong>3个月
+                            <br>
+                            <strong>需要延长：</strong>不得超过6个月
+                            <br>
+                            <span class="time-limit">再审期限：3-6个月</span>
+                            <br>
+                            <span class="law-ref">刑诉法第258条</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-title">
+                            <span class="step-icon">3</span>
+                            法定再审事由
+                        </div>
+                        <div class="step-content">
+                            <strong>证据问题：</strong>新证据/证据不确实充分/证据矛盾/事实依据变更
+                            <br>
+                            <strong>法律问题：</strong>罪名错误/量刑不当/违法处理财物/违反溯及力
+                            <br>
+                            <strong>程序问题：</strong>违反法定程序影响公正裁判
+                            <br>
+                            <strong>审判人员违法：</strong>贪污受贿、徇私舞弊、枉法裁判
+                            <br>
+                            <span class="law-ref">刑诉法第253条</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 重要期限汇总表 -->
+        <div class="timeline">
+            <h2>重要期限速查表</h2>
+            <table class="timeline-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">阶段</th>
+                        <th style="width: 35%;">事项</th>
+                        <th style="width: 25%;">期限</th>
+                        <th style="width: 15%;">法条</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3"><strong>侦查阶段</strong></td>
+                        <td>拘留后提请批捕</td>
+                        <td>3日+7日=10日（最长37日）</td>
+                        <td>第91条</td>
+                    </tr>
+                    <tr>
+                        <td>逮捕后侦查羁押</td>
+                        <td>2-7个月</td>
+                        <td>第156-159条</td>
+                    </tr>
+                    <tr>
+                        <td>取保候审/监视居住</td>
+                        <td>12个月/6个月</td>
+                        <td>第79条</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2"><strong>审查起诉</strong></td>
+                        <td>审查起诉</td>
+                        <td>1-1.5个月</td>
+                        <td>第172条</td>
+                    </tr>
+                    <tr>
+                        <td>补充侦查</td>
+                        <td>每次1个月，限2次</td>
+                        <td>第175条</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3"><strong>一审</strong></td>
+                        <td>普通程序</td>
+                        <td>2-6个月</td>
+                        <td>第208条</td>
+                    </tr>
+                    <tr>
+                        <td>简易程序</td>
+                        <td>20日-1.5个月</td>
+                        <td>第220条</td>
+                    </tr>
+                    <tr>
+                        <td>速裁程序</td>
+                        <td>10-15日</td>
+                        <td>第225条</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2"><strong>二审</strong></td>
+                        <td>上诉/抗诉期限</td>
+                        <td>判决10日/裁定5日</td>
+                        <td>第230条</td>
+                    </tr>
+                    <tr>
+                        <td>二审审理</td>
+                        <td>2-4个月</td>
+                        <td>第243条</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2"><strong>再审</strong></td>
+                        <td>申诉期限</td>
+                        <td>一般2年（特殊除外）</td>
+                        <td>解释第453条</td>
+                    </tr>
+                    <tr>
+                        <td>再审审理</td>
+                        <td>3-6个月</td>
+                        <td>第258条</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- 重要提示 -->
+        <div class="tips">
+            <h2>⚠️ 重要提示</h2>
+            <ul>
+                <li><strong>期间计算：</strong>期间开始的时和日不算在期间以内，从第二日起算</li>
+                <li><strong>节假日：</strong>期间届满的最后一日为节假日的，以节假日后的第一日为期满日期</li>
+                <li><strong>在途时间：</strong>法定期间不包括路途上的时间，上诉状或其他文件在期满前交邮的，不算过期</li>
+                <li><strong>重新计算：</strong>补充侦查、改变管辖、发回重审的案件，办案期限重新计算</li>
+                <li><strong>中止审理：</strong>中止审理的期间不计入审理期限</li>
+                <li><strong>精神病鉴定：</strong>对被告人作精神病鉴定的期间不计入办案期限</li>
+                <li><strong>会见权：</strong>辩护律师持"三证"要求会见在押犯罪嫌疑人、被告人的，看守所应当及时安排，至迟不得超过48小时</li>
+                <li><strong>阅卷权：</strong>辩护律师自检察院对案件审查起诉之日起，可以查阅、摘抄、复制本案的案卷材料</li>
+            </ul>
+        </div>
+        
+        <!-- 图例 -->
+        <div class="legend">
+            <h3>图例说明</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #fff3cd;"></div>
+                    <span>一般期限提示</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #f8d7da;"></div>
+                    <span>紧急/短期期限提示</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #d1ecf1;"></div>
+                    <span>法律依据引用</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #e74c3c;"></div>
+                    <span>侦查阶段</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #3498db;"></div>
+                    <span>审查起诉阶段</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #27ae60;"></div>
+                    <span>审判阶段</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>本流程图根据《中华人民共和国刑事诉讼法》（2018年修正）及相关司法解释制作</p>
+            <p>某律师事务所 · 张律师</p>
+            <p>制作日期：2026年4月</p>
+        </div>
+    </div>
+</body>
+</html>

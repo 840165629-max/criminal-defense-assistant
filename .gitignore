@@ -1,0 +1,67 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+build/
+dist/
+
+# Secrets & local configuration (tracked *.example templates are explicitly exempt)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+config/search_config.json
+!config/search_config.json.example
+scripts/prc_legal_research/config.py
+!scripts/prc_legal_research/config.py.example
+
+# Local runtime outputs & case data (do NOT commit case files)
+case_workspaces/
+cases/
+output/
+outputs/
+tmp/
+temp/
+paddleocr_output/
+.case_memory*
+*.case_cache.json
+BETA_README.md
+
+# Logs & archives & backups
+*.log
+*.bak
+*.backup
+*.tmp
+~$*
+*~
+
+# IDE & OS files
+.idea/
+.vscode/
+.vs/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+.trash/
+
+# Optional Hugo build leftovers
+public/
+resources/_gen/
+.hugo_build.lock
+node_modules/

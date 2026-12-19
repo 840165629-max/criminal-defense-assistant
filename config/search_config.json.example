@@ -1,0 +1,21 @@
+{
+  "comment": "法律检索服务配置。敏感配置优先从环境变量（CHINESELAW_API_KEY、YUANDIAN_API_KEY、YD_API_KEY、PKULAW_API_KEY、ALPHA_API_KEY、PADDLEOCR_VL_TOKEN）读取，或在本文件填写对应 key。本文件中的密钥字段默认全部为空。",
+  "yd_api_key": "",
+  "chineselaw_api_key": "",
+  "chineselaw_endpoint": "https://open.chineselaw.com/open/law_vector_search",
+  "chineselaw_company_info_endpoint": "https://open.chineselaw.com/open/rh_company_info",
+  "chineselaw_company_detail_endpoint": "https://open.chineselaw.com/open/rh_company_detail",
+  "alpha_api_key": "",
+  "paddleocr_vl_token": "",
+  "yuandian_api_key": "",
+  "pkulaw_auth_type": "apikey",
+  "pkulaw_endpoint": "https://apim-gateway.pkulaw.com/mcp-law-search-service",
+  "pkulaw_case_endpoint": "https://apim-gateway.pkulaw.com/mcp-case",
+  "pkulaw_citation_endpoint": "https://apim-gateway.pkulaw.com/pku_citation_validator",
+  "pkulaw_law_recog_endpoint": "https://apim-gateway.pkulaw.com/law_recognition",
+  "pkulaw_case_num_endpoint": "https://apim-gateway.pkulaw.com/case_number_recognition",
+  "pkulaw_ai_search_endpoint": "https://apim-gateway.pkulaw.com/assistant/mcp-pkulaw-search",
+  "pkulaw_fatiao_endpoint": "https://apim-gateway.pkulaw.com/mcp-fatiao",
+  "pkulaw_doc_link_endpoint": "https://apim-gateway.pkulaw.com/add-doc-link",
+  "pkulaw_api_key": ""
+}
