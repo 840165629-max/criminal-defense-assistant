@@ -47,7 +47,7 @@ class TestWordGeneratorIntegration(unittest.TestCase):
             "致：杭州市滨江区人民检察院\n\n"
             "辩护人认为李四的行为不构成故意伤害罪。\n\n"
             "此致\n杭州市滨江区人民检察院\n\n"
-            "某律师事务所\n辩护人：张某\n2026年4月15日\n"
+            "北京天驰君泰（杭州）律师事务所\n辩护人：胡枢鹏\n2026年4月15日\n"
         )
         output = self.gen.generate_document(
             content,
@@ -118,7 +118,7 @@ class TestWordGeneratorIntegration(unittest.TestCase):
             "[^1]: 卷三第45-48页，2026年3月5日讯问笔录，第一次讯问。\n"
             "[^2]: （2024）浙01刑终123号，杭州市中级人民法院，2024年6月1日。\n\n"
             "此致\n杭州市滨江区人民检察院\n\n"
-            "某律师事务所\n辩护人：张某\n2026年4月15日\n"
+            "北京天驰君泰（杭州）律师事务所\n辩护人：胡枢鹏\n2026年4月15日\n"
         )
         output = self.gen.generate_document(
             content,

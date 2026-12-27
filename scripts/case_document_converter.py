@@ -14,7 +14,7 @@
     python3 scripts/case_document_converter.py --input ~/Desktop/笔录卷一.pdf --output-dir ~/Desktop/output
 
     # 提供密码（加密PDF）
-    python3 scripts/case_document_converter.py --case-dir ~/Desktop/张三涉嫌诈骗罪案材料 --password your_password
+    python3 scripts/case_document_converter.py --case-dir ~/Desktop/张三涉嫌诈骗罪案材料 --password 591137
 
     # 交互式输入密码
     python3 scripts/case_document_converter.py --case-dir ~/Desktop/张三涉嫌诈骗罪案材料 --interactive

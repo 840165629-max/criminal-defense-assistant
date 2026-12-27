@@ -65,7 +65,7 @@ class TestMarkdownParser(unittest.TestCase):
     
     def test_parse_closing_address(self):
         """测试此致后的收信方解析"""
-        content = "此致\n\n杭州市滨江区人民检察院\n\n辩护人：张律师"
+        content = "此致\n\n杭州市滨江区人民检察院\n\n辩护人：胡枢鹏律师"
         result = self.parser.parse(content)
         self.assertIn(('closing', '此致'), result)
         self.assertIn(('closing_address', '杭州市滨江区人民检察院'), result)
@@ -97,7 +97,7 @@ class TestMarkdownParser(unittest.TestCase):
     
     def test_parse_signature(self):
         """测试落款签名解析"""
-        content = "辩护人：张律师\n2026年4月15日\n某律师事务所"
+        content = "辩护人：胡枢鹏律师\n2026年4月15日\n北京天驰君泰（杭州）律师事务所"
         result = self.parser.parse(content)
         sigs = [r for r in result if r[0] == 'signature']
         self.assertEqual(len(sigs), 2)

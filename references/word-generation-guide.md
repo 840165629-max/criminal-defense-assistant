@@ -1,8 +1,5 @@
 # Word 文档生成与案件文件管理指南
 
-> **格式基准说明**：本文中少量历史模板标注仅为版式示意，当前正式执行标准以 `SKILL.md`「前提一」和 `word_generator.py` 的 `FORMAT_SPEC` 为准——保留自定义律所页眉 Logo、无页脚无页码、标题宋体二号（22pt）加粗居中、正文仿宋三号（16pt）、一级黑体三号、二级楷体三号、三级仿宋三号加粗、固定值 29 磅行距。
-
-
 本文件详述刑事辩护文书的 Word 生成规范、脚本调用方法、格式强制要求以及案件工作区管理规范。
 
 ## 一、文书生成与文件管理总流程
@@ -23,7 +20,7 @@
     ↓
 调用 word_generator.py 生成 Word（使用唯一文件名）
     ↓
-（已由 word_generator.py 自动注入页眉，无需手动重复调用）
+调用 apply_header_footer.py 注入页眉页脚页码
     ↓
 保存到 02_正式文书/
     ↓
@@ -49,7 +46,7 @@
 任何案件在首次交互时，必须自动创建标准案件文件夹：
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/init_case_workspace.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/init_case_workspace.py" \
   --name "嫌疑人姓名" \
   --crime "罪名"
 ```
@@ -76,7 +73,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/init_case_works
 ### 调用命令
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/pre_generation_research.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/pre_generation_research.py" \
   --name "张三" \
   --crime "帮助信息网络犯罪活动罪" \
   --queries "缓刑,明知认定" \
@@ -95,7 +92,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/pre_generation_
 分析类输出（M01、M02、M16、M18 等）必须保存为 Markdown 草稿：
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/save_draft.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/save_draft.py" \
   --name "嫌疑人姓名" \
   --crime "罪名" \
   --type "案情梳理与初步法律分析" \
@@ -120,7 +117,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/save_draft.py" 
 
 ### 步骤2：保存草稿
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/save_draft.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/save_draft.py" \
   --name "张三" --crime "诈骗罪" \
   --type "取保候审申请书_草稿" \
   --file "/tmp/草稿.md"
@@ -129,12 +126,12 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/save_draft.py" 
 ### 步骤3：生成Word文档
 ```bash
 # 获取唯一文件名（防止覆盖）
-UNIQUE_PATH=$(python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/get_unique_filename.py" \
+UNIQUE_PATH=$("$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/get_unique_filename.py" \
   --dir "$HOME/Desktop/张三涉嫌诈骗案材料/02_正式文书" \
   --filename "20260414_张三_涉嫌诈骗罪_取保候审申请书.docx")
 
 # 生成 Word
-python3 "$HOME/.agents/skills/criminal-defense-assistant/word_generator.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/word_generator.py" \
   /tmp/草稿.md \
   -t "取保候审申请书" \
   -n "张三" \
@@ -142,16 +139,16 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/word_generator.py" \
   -o "$UNIQUE_PATH"
 ```
 
-### 步骤4：确认页眉已注入（word_generator.py 自动完成）
+### 步骤4：应用页眉页脚页码（强制）
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/apply_header_footer.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/apply_header_footer.py" \
   --input "$UNIQUE_PATH" \
   --template "$HOME/.agents/skills/criminal-defense-assistant/assets/页眉页脚页码模板.docx"
 ```
 
 ### 步骤5：更新案件总览
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/update_case_index.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/update_case_index.py" \
   --case-dir "$HOME/Desktop/张三涉嫌诈骗案材料" \
   --file "20260414_张三_涉嫌诈骗罪_取保候审申请书.docx" \
   --type "取保候审申请书"
@@ -174,9 +171,9 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/update_case_ind
 
 | 检查项 | 标准要求 | 强制要求 |
 |--------|----------|----------|
-| **页眉** | **律师事务所Logo（自定义模板页眉）**（图片形式，位于页眉居中位置） | ✅ 必须一致 |
-| **页脚** | **不使用页脚** | ✅ 必须一致 |
-| **页码** | **不使用页码（随页脚一并取消）** | ✅ 必须一致 |
+| **页眉** | **北京天驰君泰律师事务所Logo**（图片形式，位于页眉居中位置） | ✅ 必须一致 |
+| **页脚** | **第一行**：北京 • 上海 • 杭州 • 深圳 • 天津 • 长春 • 南京 • 郑州 • 成都 • 福州 • 苏州 • 合肥 • 武汉 • 太原 • 重庆 • 广州 • 珠海 • 宁波 • 济南 • 银川 • 海口 • 昆明 • 沈阳 • 南昌 • 呼和浩特 • 无锡 • 西安 • 泉州<br>**第二行**：杭州办公室：杭州市滨江区科技馆街888号中海发展大厦T3六层（310051）&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;电话：+86-571-8668 1860 | ✅ 必须一致 |
+| **页码** | 页脚右侧显示阿拉伯数字页码（如"1"、"2"） | ✅ 必须一致 |
 | **纸张** | A4 (21.00cm × 29.70cm) | ✅ 必须一致 |
 | **页边距** | 上2.54cm / 下2.54cm / 左3.17cm / 右3.17cm | ✅ 必须一致 |
 | **脚注格式** | **页面底端**，编号格式、字体字号、行距等必须与模板完全一致 | ✅ 必须一致 |
@@ -202,7 +199,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/update_case_ind
 ### 1. 人物关系树状图
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/generate_chart.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/generate_chart.py" \
   -t relationship \
   -d '{
     "center": {"name": "张三", "role": "犯罪嫌疑人"},
@@ -223,7 +220,7 @@ Markdown 嵌入：
 ### 2. 案件事实时间轴
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/generate_chart.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/generate_chart.py" \
   -t timeline \
   -d '[
     {"date":"2024.1.5","event":"张三与李四发生争执","people":"张三、李四、王五","source":"张三供述【卷二】"},
@@ -251,7 +248,7 @@ Markdown 嵌入：
 
 **合并脚本调用**：
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/merge_court_documents.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/merge_court_documents.py" \
   --case-dir "$HOME/Desktop/张三涉嫌诈骗案材料"
 ```
 
@@ -262,7 +259,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/merge_court_doc
 同一天生成同一份文书时，必须自动追加版本号：
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/get_unique_filename.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/get_unique_filename.py" \
   --dir "$HOME/Desktop/张三涉嫌诈骗案材料/02_正式文书" \
   --filename "20260414_张三_涉嫌诈骗罪_辩护词.docx"
 ```
@@ -274,7 +271,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/get_unique_file
 
 **快捷方式**：如文档已生成，可直接调用 `save_formal_doc.py` 一键保存并自动处理版本号：
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/save_formal_doc.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/save_formal_doc.py" \
   --source "/path/to/辩护词.docx" \
   --name "张三" --crime "诈骗罪" \
   --type "辩护词"
@@ -285,7 +282,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/save_formal_doc
 案件终结后，执行归档脚本：
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/archive_case.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/archive_case.py" \
   --case-dir "$HOME/Desktop/张三涉嫌诈骗案材料" \
   --copy
 ```

@@ -51,7 +51,7 @@ def init_workspace(suspect_name, crime_name, base_dir=None):
 ## 基本信息
 - **当事人**：{suspect_name}
 - **涉嫌罪名**：{crime_name}
-- **承办律师**：（请填写）
+- **承办律师**：胡枢鹏
 - **建档日期**：{today}
 - **当前阶段**：待确认
 

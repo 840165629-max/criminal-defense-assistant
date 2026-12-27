@@ -121,8 +121,8 @@ def _mask_bank_card(match):
 
 
 # 执业律师敏感信息（常量，用于默认脱敏）
-LAWYER_MOBILE = os.environ.get("LAWYER_MOBILE", "")
-LAWYER_LICENSE = os.environ.get("LAWYER_LICENSE", "")
+LAWYER_MOBILE = "17706840430"
+LAWYER_LICENSE = "13301201710591137"
 
 
 def mask_sensitive_info(text: str, custom_names: list = None) -> str:
@@ -138,10 +138,7 @@ def mask_sensitive_info(text: str, custom_names: list = None) -> str:
     text = re.sub(r"(?<![0-9])1[3-9]\d{9}(?![0-9])", _mask_phone, text)
     
     # 律师执业证号
-    if LAWYER_LICENSE:
-        text = text.replace(LAWYER_LICENSE, LAWYER_LICENSE[:4] + "****" + LAWYER_LICENSE[-4:])
-    if LAWYER_MOBILE:
-        text = text.replace(LAWYER_MOBILE, _mask_phone(LAWYER_MOBILE))
+    text = text.replace(LAWYER_LICENSE, LAWYER_LICENSE[:4] + "****" + LAWYER_LICENSE[-4:])
     
     # 银行卡号（16-19位连续数字）
     text = re.sub(r"(?<![0-9])\d{16,19}(?![0-9])", _mask_bank_card, text)

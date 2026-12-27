@@ -189,7 +189,7 @@ class MarkdownParser:
             elif re.match(r'^(?:\*\*)?(?:控告人|提交人)[:：][^，。；]{1,25}(?:\*\*)?$', line):
                 paragraphs.append(('signature', line))
 
-            elif '律师' in line and len(line) < 50 and ('辩护人' in line or '申请人' in line or '代理人' in line or line.startswith('律师')):
+            elif '律师' in line and len(line) < 50 and ('胡枢鹏' in line or '辩护人' in line):
                 paragraphs.append(('signature', line))
                 
             elif re.match(r'^\d{4}年\d{1,2}月\d{1,2}日$', line) or \
@@ -252,7 +252,7 @@ class LegalDocumentGenerator:
         '量刑辩护意见书': '审判阶段文书/开庭材料.docx',
     }
     
-    # 统一格式规范（正文执行政府公文格式 GB/T 9704 精神；页眉页脚沿用某律师事务所模板，适用于全部文书）
+    # 统一格式规范（正文执行政府公文格式 GB/T 9704 精神；页眉页脚沿用天驰君泰模板，适用于全部文书）
     # 标题层级（Markdown → 公文）：
     #   ## / 一、   → heading  一级标题：3号黑体（公文"一、"）
     #   ###         → heading2 二级标题：3号楷体（公文"（一）"）
@@ -593,7 +593,7 @@ class LegalDocumentGenerator:
                 return  # 没有脚注定义，无需处理
             
             # 2. 确定下一个可用的 footnote ID
-            next_fid = 1
+            next_fid = 0
             if fn_xml_path.exists():
                 with open(fn_xml_path, 'r', encoding='utf-8') as f:
                     fn_xml = f.read()
@@ -711,7 +711,7 @@ class LegalDocumentGenerator:
         # 律师事务所名称（固定文字，但后续可被模板替换）
         para = doc.add_paragraph()
         para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = para.add_run("某律师事务所")
+        run = para.add_run("北京天驰君泰（杭州）律师事务所")
         run.font.name = "黑体"
         run._element.rPr.rFonts.set(qn('w:eastAsia'), "黑体")
         run.font.size = Pt(22)
@@ -877,13 +877,8 @@ class LegalDocumentGenerator:
             # 清空模板内容（保留页面设置、页眉页脚结构、脚注格式、sectPr）
             body = doc.element.body
             for child in list(body):
-                if not child.tag.endswith('sectPr'):
+                if child.tag.endswith(('p', 'tbl')):
                     body.remove(child)
-            from docx.opc.constants import RELATIONSHIP_TYPE as RT
-            for rId in list(doc.part.rels):
-                rel = doc.part.rels[rId]
-                if (not rel.is_external and rel.reltype in (RT.IMAGE, RT.OLE_OBJECT, RT.PACKAGE)) or rel.reltype == RT.HYPERLINK:
-                    del doc.part.rels[rId]
         else:
             # 极端情况：模板完全缺失时的备用方案
             doc = Document()

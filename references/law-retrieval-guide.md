@@ -37,31 +37,31 @@
 
 ```bash
 # 按名称搜索法规（双库）
-python3 "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" search "关键词" [类别]
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" search "关键词" [类别]
 
 # 全文检索法规内容（双库）
-python3 "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" content "关键词" [数量]
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" content "关键词" [数量]
 
 # 读取 Laws-main 库指定法规全文（通过search获取ID后）
-python3 "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" read laws "法规ID"
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" read laws "法规ID"
 
 # 读取 lawtext 库指定法规全文（通过search获取文件路径后）
-python3 "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" read laws-lawtext "文件路径"
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" read laws-lawtext "文件路径"
 
 # 列出所有类别
-python3 "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" categories
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" categories
 ```
 
 **示例：**
 ```bash
 # 双库搜索诈骗罪相关法规
-python3 "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" search 诈骗罪
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" search 诈骗罪
 
 # 在 lawtext 库中搜索最新袭警司法解释
-python3 "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" search 袭警 司法解释 --source lawtext
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" search 袭警 司法解释 --source lawtext
 
 # 全文检索非法证据排除相关规定（双库）
-python3 "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" content 非法证据排除 5
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" content 非法证据排除 5
 ```
 
 ### 方法二：直接读取Markdown文件

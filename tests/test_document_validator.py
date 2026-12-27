@@ -236,7 +236,7 @@ class TestFullValidation(unittest.TestCase):
             "致：杭州市滨江区人民检察院\n\n"
             "辩护人认为张三的行为不构成盗窃罪（现行有效）。\n\n"
             "此致\n杭州市滨江区人民检察院\n\n"
-            "某律师事务所\n辩护人：张某\n2026年4月15日\n"
+            "北京天驰君泰（杭州）律师事务所\n辩护人：胡枢鹏\n2026年4月15日\n"
         )
         v = DocumentValidator(content, suspect_name="张三", crime="盗窃罪")
         v.validate()

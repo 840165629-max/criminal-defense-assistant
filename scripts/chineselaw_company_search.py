@@ -8,7 +8,7 @@
 认证：X-API-Key Header
 
 用法示例:
-  python3 chineselaw_company_search.py info "某律师事务所" --limit 5 --json
+  python3 chineselaw_company_search.py info "北京天驰君泰" --limit 5 --json
   python3 chineselaw_company_search.py detail <企业ID> --json
 """
 

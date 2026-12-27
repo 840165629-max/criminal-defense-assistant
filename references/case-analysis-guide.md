@@ -27,20 +27,20 @@
 
 ```bash
 # 核心法条精确查询（本地双库，无需密钥）
-python3 "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" content "刑法第XXX条"
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" content "刑法第XXX条"
 
 # 关联法条语义检索（元典）
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/yd_search.py" --mode fatiao --keyword "罪名 构成要件"
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/yd_search.py" --mode fatiao --keyword "罪名 构成要件"
 
 # 法条语义检索（中国法律资源库）
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/legal_search_client.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/legal_search_client.py" \
   --query "罪名 量刑标准" --source chineselaw --limit 5
 ```
 
 **本地双库作为补充**（当外部检索结果不足时）：
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" search "罪名" 刑法
-python3 "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" search "罪名" 司法解释
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" search "罪名" 刑法
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" search "罪名" 司法解释
 ```
 
 **强制要求**：
@@ -99,10 +99,10 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/query_laws.py" search "
 
 ```bash
 # 司法案例检索（元典）
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/yd_search.py" --mode case-semantic --keyword "罪名 量刑情节"
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/yd_search.py" --mode case-semantic --keyword "罪名 量刑情节"
 
 # 本地案例库补充检索
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/case_report_generator.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/case_report_generator.py" \
   --crime "罪名" --output "$HOME/Desktop/案例检索报告.docx"
 ```
 

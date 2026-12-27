@@ -42,7 +42,7 @@ VIDEO_EXTS = {".mp4", ".avi", ".mov", ".mkv", ".flv", ".wmv", ".m4v", ".3gp"}
 
 # tesseract 路径（如用户通过 homebrew 或其他方式安装在不同位置，可环境变量覆盖）
 TESSERACT_CMD = os.environ.get(
-    "TESSERACT_CMD", "tesseract"
+    "TESSERACT_CMD", "/Users/hushupeng/.tesseract-local/bin/tesseract"
 )
 if Path(TESSERACT_CMD).exists():
     pytesseract.pytesseract.tesseract_cmd = TESSERACT_CMD

@@ -109,7 +109,7 @@ def generate_litigation_proposal(data, research_summary=None):
     lines = []
     lines.append(f"# {case_name}法律服务方案")
     lines.append("")
-    lines.append(f"感谢您对某律师事务所的信任和委托。我们的专业律师团队具有丰富的刑事辩护案件办理经验，将基于您案件的具体情况进行深入的法律分析，制定切实可行的辩护策略，全力维护您的合法权益。在整个服务过程中，我们将与您保持密切沟通，及时反馈案件进展，为您提供专业、高效的法律服务。")
+    lines.append(f"感谢您对北京天驰君泰（杭州）律师事务所的信任和委托。我们的专业律师团队具有丰富的刑事辩护案件办理经验，将基于您案件的具体情况进行深入的法律分析，制定切实可行的辩护策略，全力维护您的合法权益。在整个服务过程中，我们将与您保持密切沟通，及时反馈案件进展，为您提供专业、高效的法律服务。")
     lines.append("")
 
     lines.append("## 一、纠纷基本情况")
@@ -562,7 +562,7 @@ def generate_non_litigation_proposal(data, research_summary=None):
     lines = []
     lines.append(f"# {project}非诉法律服务方案")
     lines.append("")
-    lines.append("感谢您对某律师事务所的信任。我们的专业律师团队在非诉法律服务领域拥有丰富的实践经验。我们将基于您的业务发展需求，提供体系化、前瞻性的法律支持，为您的业务发展保驾护航。")
+    lines.append("感谢您对北京天驰君泰（杭州）律师事务所的信任。我们的专业律师团队在非诉法律服务领域拥有丰富的实践经验。我们将基于您的业务发展需求，提供体系化、前瞻性的法律支持，为您的业务发展保驾护航。")
     lines.append("")
 
     lines.append("## 一、项目背景与核心需求")

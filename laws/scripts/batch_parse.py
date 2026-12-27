@@ -1,9 +1,8 @@
-import os
 from pathlib import Path
 from parsers import WordParser, ContentParser
 from manager import CacheManager
 
-FOLDER = Path(os.environ.get("LAW_SOURCE_DIR", "./raw_laws"))
+FOLDER = Path("/Users/rankki/Downloads/2022年12月11发送医疗法律法规")
 OUT_FOLDER = Path("./__cache__/out")
 
 word_parser = WordParser()

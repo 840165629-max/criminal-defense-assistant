@@ -6,14 +6,13 @@ Kimi CLI 调用封装（异步版本）
 """
 
 import asyncio
-import os
 import sys
 from pathlib import Path
 
 from config import get_settings
 
 SETTINGS = get_settings()
-KIMI_BIN = os.environ.get("KIMI_BIN", "kimi")
+KIMI_BIN = "/Users/hushupeng/.local/bin/kimi"
 
 
 async def analyze(prompt: str) -> str:

@@ -8,16 +8,16 @@
 
 #### 1. 办案期限计算器 `deadline_calculator.py`
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/deadline_calculator.py" --stage detention --date 2026-04-01 --type major
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/deadline_calculator.py" --stage arrest --date 2026-04-01 --ext1 --ext2
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/deadline_calculator.py" --stage review --date 2026-04-01 --supplementary 2 --extended
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/deadline_calculator.py" --stage appeal --date 2026-04-10
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/deadline_calculator.py" --stage detention --date 2026-04-01 --type major
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/deadline_calculator.py" --stage arrest --date 2026-04-01 --ext1 --ext2
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/deadline_calculator.py" --stage review --date 2026-04-01 --supplementary 2 --extended
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/deadline_calculator.py" --stage appeal --date 2026-04-10
 ```
 
 #### 2. 量刑估算器 `sentencing_calculator.py`
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/sentencing_calculator.py" --crime 诈骗罪 --amount 150000 --factors 自首 退赃 认罪认罚
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/sentencing_calculator.py" --crime 故意伤害罪 --level 轻伤二级 --factors 赔偿谅解 坦白
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/sentencing_calculator.py" --crime 诈骗罪 --amount 150000 --factors 自首 退赃 认罪认罚
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/sentencing_calculator.py" --crime 故意伤害罪 --level 轻伤二级 --factors 赔偿谅解 坦白
 ```
 
 ### 批量与文件管理类脚本
@@ -163,10 +163,13 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/sentencing_calc
 | `references/81_法官职前培训刑事审判教程_下册.md` | 同上（下册）精要：12类罪名司法认定标准，揭示控方证明路径与裁判思维，分论辩点尽在其中 |
 | `references/82_金陵律师优秀辩护词精选_辩护词技法.md` | 62篇获奖辩护词实战技法：分罪名辩点、分阶段策略、通用辩点武器库（程序/数额/主观/证据/从犯/刑民交叉/政策七大类）、写作策略启示 |
 | `references/83_刑事申诉立案审查要点_法官视角.md` | 上海三中院刑庭庭长叶琦：申诉立案审查五维度（主体/材料/期限层级/事由/管辖）法官视角精要；附刑事申诉材料提交清单（实务版，份数要求）与刑事申诉书标准格式模板（刑诉法第253条十项事由逐项对照）——过初审导向的申诉代理操作指引 |
+| `references/84_刑事审判词典_上册.md` | 《刑事审判词典（上册）》胡云腾主编、人民法院出版社2025年版（PaddleOCR-VL逐页识别+逐页学习整理）：刑法论/犯罪论/刑罚论/分则十章/国际刑法/刑诉法（至附带民事诉讼）全词条精要——入罪出罪边界、数额档次标准、量刑情节、此罪彼罪界限、程序权利规则速查 |
 | `references/20_互联网金融司法案例研究刑事辩护要点索引.md` | P2P/众筹/理财领域刑民交叉、非法集资、诈骗传销案例裁判规则索引 |
 | `case-library/` | 本地案例库（浙江省经典判例、不起诉决定书、改判案例） |
 | `laws/` | 法律法规库主库（1516部，其中1431部现行有效） |
 | `laws-lawtext/` | 法律法规库补充库（2466部，含已废止文档） |
+| `methodology-fuzimingcha/` | 夫子明察方法论：司法三段论推理框架 |
+| `methodology-excellent-judgments/` | 优秀裁判文书方法论：五理说理、三要素理论、六维评判标准 |
 
 ---
 
@@ -182,4 +185,3 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/sentencing_calc
 | `references/sentencing-guide.md` | 浙江省常见罪名立案标准、量刑起点、量刑情节调节幅度 |
 | `references/evidence-review-checklist.md` | 常见罪名证据链审查要点、非法证据排除指引 |
 | `references/2024-2025-legal-updates.md` | 2024-2025年最新司法解释、刑事政策更新 |
-

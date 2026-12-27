@@ -122,10 +122,10 @@ criminal-defense-assistant/
 **命令行显式指定**（跳过交互询问）：
 ```bash
 # 添加封面和目录
-python3 "$HOME/.agents/skills/criminal-defense-assistant/word_generator.py" input.md -t "辩护词" -n "张三" -c "诈骗罪" --include-cover-toc
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/word_generator.py" input.md -t "辩护词" -n "张三" -c "诈骗罪" --include-cover-toc
 
 # 不添加封面和目录
-python3 "$HOME/.agents/skills/criminal-defense-assistant/word_generator.py" input.md -t "辩护词" -n "张三" -c "诈骗罪" --no-include-cover-toc
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/word_generator.py" input.md -t "辩护词" -n "张三" -c "诈骗罪" --no-include-cover-toc
 ```
 
 阅卷分析类报告（如银行流水分析、笔录审查等）默认**不添加**封面和目录，若需要，可在生成后手动调用 `word_generator.py` 重新转换。
@@ -136,7 +136,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/word_generator.py" inpu
 
 ```bash
 # 通用文档生成（命令行模式）
-python3 "$HOME/.agents/skills/criminal-defense-assistant/word_generator.py" input.md \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/word_generator.py" input.md \
   -t "审查起诉阶段法律意见书" \
   -n "张三" -c "诈骗罪" \
   -o ~/Desktop/输出.docx
@@ -193,7 +193,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/word_generator.py" inpu
 将卷宗材料图片或扫描PDF放入同一目录，执行：
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/ocr_evidence_extractor.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/ocr_evidence_extractor.py" \
   --input /path/to/案卷材料 \
   --output /path/to/分析结果
 ```
@@ -219,7 +219,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/ocr_evidence_ex
 
 **使用示例**：
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/bank_statement_analyzer.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/bank_statement_analyzer.py" \
   /path/to/流水.csv \
   --output ./流水分析报告.md \
   --threshold 50000
@@ -235,7 +235,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/bank_statement_
 
 **使用示例**：
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/invoice_analyzer.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/invoice_analyzer.py" \
   /path/to/发票目录/ \
   --output ./发票分析报告.md
 ```
@@ -252,7 +252,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/invoice_analyze
 **输出**：Markdown格式的《讯问/询问笔录时空一致性审查报告》
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/interrogation_analyzer.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/interrogation_analyzer.py" \
   /path/to/笔录目录/ \
   --output ./笔录审查报告.md
 ```
@@ -270,7 +270,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/interrogation_a
 **输出**：《鉴定意见专项审查报告》
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/expert_opinion_analyzer.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/expert_opinion_analyzer.py" \
   /path/to/鉴定材料/ \
   --output ./鉴定审查报告.md
 ```
@@ -287,7 +287,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/expert_opinion_
 **输出**：《全案证据时间轴与矛盾审查报告》
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/case_timeline_analyzer.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/case_timeline_analyzer.py" \
   /path/to/案卷材料/ \
   --output ./时间轴报告.md
 ```
@@ -301,7 +301,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/case_timeline_a
 - PNG 网络图 `人物关系图谱报告.png`：可视化网络图（当事人居中，其他节点环绕）
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/case_relationship_graph.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/case_relationship_graph.py" \
   /path/to/案卷材料/ \
   --output ./关系图谱.md
 ```
@@ -346,7 +346,7 @@ evidence_items = convert_from_timeline_issues(events, issues)
 **方式三：手动指定异议JSON**
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/evidence_objection_generator.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/evidence_objection_generator.py" \
   --input-json issues.json \
   -o ./质证意见.md
 ```
@@ -375,7 +375,7 @@ JSON 格式示例：
 用于对比两份辩护词/法律意见书的修改差异：
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/compare_versions.py" \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/compare_versions.py" \
   --old draft_v1.docx \
   --new draft_v2.docx \
   --output ./diff_report
@@ -409,11 +409,11 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/compare_version
 
 ```bash
 # 加密文件
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/security_utils.py" encrypt secret.docx \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/security_utils.py" encrypt secret.docx \
   -o secret.enc -p "YourStrongPassword"
 
 # 解密文件
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/security_utils.py" decrypt secret.enc \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/security_utils.py" decrypt secret.enc \
   -o secret.docx -p "YourStrongPassword"
 ```
 
@@ -422,7 +422,7 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/security_utils.
 生成团队内部讨论稿时，可一键脱敏：
 
 ```bash
-python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/security_utils.py" mask secret.md \
+"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/security_utils.py" mask secret.md \
   -o secret_masked.md \
   --names "张三,李四,王五"
 ```
@@ -468,19 +468,19 @@ python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/security_utils.
 | 任务 | 命令 |
 |------|------|
 | 安装依赖 | `pip3 install -r requirements.txt` |
-| 运行全部测试 | `python3 -m unittest discover tests -v` |
-| 批量OCR合并分析 | `python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/ocr_evidence_extractor.py" --input <dir> --output <dir>/OCR结果.md` |
-| 银行流水分析 | `python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/bank_statement_analyzer.py" <csv> -o <docx>` |
-| 发票分析 | `python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/invoice_analyzer.py" <dir> -o <docx>` |
-| 笔录审查 | `python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/interrogation_analyzer.py" <dir> -o <docx>` |
-| 鉴定审查 | `python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/expert_opinion_analyzer.py" <dir> -o <docx>` |
-| 时间轴 | `python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/case_timeline_analyzer.py" <dir> -o <docx>` |
-| 关系图谱 | `python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/case_relationship_graph.py" <dir> -o <docx>` |
-| 生成质证意见 | `python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/evidence_objection_generator.py" --input-json <json> -o <docx>` |
-| 文书比对 | `python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/compare_versions.py" --old <docx> --new <docx>` |
-| 文件加密 | `python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/security_utils.py" encrypt <file> -o <enc> -p <pwd>` |
-| 文件脱敏 | `python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/security_utils.py" mask <file> -o <masked> --names "A,B"` |
-| 应用页眉页脚 | `python3 "$HOME/.agents/skills/criminal-defense-assistant/scripts/apply_header_footer.py" --input <docx> --template <docx>` |
+| 运行全部测试 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" -m unittest discover tests -v` |
+| 批量OCR合并分析 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/ocr_evidence_extractor.py" --input <dir> --output <dir>/OCR结果.md` |
+| 银行流水分析 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/bank_statement_analyzer.py" <csv> -o <docx>` |
+| 发票分析 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/invoice_analyzer.py" <dir> -o <docx>` |
+| 笔录审查 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/interrogation_analyzer.py" <dir> -o <docx>` |
+| 鉴定审查 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/expert_opinion_analyzer.py" <dir> -o <docx>` |
+| 时间轴 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/case_timeline_analyzer.py" <dir> -o <docx>` |
+| 关系图谱 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/case_relationship_graph.py" <dir> -o <docx>` |
+| 生成质证意见 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/evidence_objection_generator.py" --input-json <json> -o <docx>` |
+| 文书比对 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/compare_versions.py" --old <docx> --new <docx>` |
+| 文件加密 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/security_utils.py" encrypt <file> -o <enc> -p <pwd>` |
+| 文件脱敏 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/security_utils.py" mask <file> -o <masked> --names "A,B"` |
+| 应用页眉页脚 | `"$HOME/.agents/skills/criminal-defense-assistant/.venv/Scripts/python.exe" "$HOME/.agents/skills/criminal-defense-assistant/scripts/apply_header_footer.py" --input <docx> --template <docx>` |
 
 ---
 

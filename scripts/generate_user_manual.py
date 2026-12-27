@@ -77,7 +77,7 @@ def add_cover(doc):
     
     # 律所名称
     p = doc.add_paragraph()
-    run = p.add_run("某律师事务所")
+    run = p.add_run("北京天驰君泰（杭州）律师事务所")
     set_run_font(run, font_name="黑体", size=26, bold=True)
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(40)
@@ -144,7 +144,7 @@ def add_chapter1(doc):
     
     add_heading_custom(doc, "1.1 产品定位", level=2)
     add_para(doc, "刑事辩护AI助手是专为执业刑事辩护律师打造的全流程智能化办案系统。系统以「直接生成可提交的Word文书」为最终目标，深度融合刑法教义学、刑事证据审查方法论与人工智能自然语言处理技术，覆盖从接案委托、阅卷分析、策略制定到出庭辩护的完整生命周期。")
-    add_para(doc, "本系统由某律师事务所张律师主导设计，基于288+单元测试验证的代码库支撑，确保输出结果的专业性、稳定性与可复现性。")
+    add_para(doc, "本系统由北京天驰君泰（杭州）律师事务所胡枢鹏律师主导设计，基于288+单元测试验证的代码库支撑，确保输出结果的专业性、稳定性与可复现性。")
     
     add_heading_custom(doc, "1.2 六大核心竞争力", level=2)
     add_para(doc, "与市面上通用的法律AI工具相比，本系统的差异化优势体现在以下六个维度：", bold=True)
@@ -237,7 +237,7 @@ def add_chapter3(doc):
     add_para(doc, "本系统采用「律师主导产品逻辑 + AI工程师实现代码工程化」的研产一体模式：")
     
     team = [
-        ("产品负责人 / 首席法律顾问", "张律师", "某律师事务所执业律师，执业证号：13300000000000000。系统全部功能模块、文书模板、检索规则与质证模板均基于其实务经验设计。"),
+        ("产品负责人 / 首席法律顾问", "胡枢鹏律师", "北京天驰君泰（杭州）律师事务所执业律师，执业证号：13301201710591137。系统全部功能模块、文书模板、检索规则与质证模板均基于其实务经验设计。"),
         ("AI工程团队", "Kimi Code CLI Agent", "负责代码实现、架构优化与单元测试维护。系统历经三次大规模架构升级，代码库由最初的单一脚本演进为48个模块、近18000行Python代码的可维护工程体系。"),
     ]
     for role, name, desc in team:
@@ -330,7 +330,7 @@ def add_back_cover(doc):
     
     doc.add_paragraph()
     p = doc.add_paragraph()
-    run = p.add_run("某律师事务所 · 张律师团队")
+    run = p.add_run("北京天驰君泰（杭州）律师事务所 · 胡枢鹏律师团队")
     set_run_font(run, font_name="宋体", size=14, color=RGBColor(0x66, 0x66, 0x66))
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 

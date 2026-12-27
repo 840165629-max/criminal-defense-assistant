@@ -28,6 +28,7 @@ DEFAULT_INDEX_PATH = Path.home() / ".cache" / "criminal-defense-assistant" / "kb
 DEFAULT_KB_DIRS = [
     "templates",
     "case-library",
+    "methodology-excellent-judgments",
 ]
 
 
@@ -266,7 +267,7 @@ def generate_markdown_report(query, results, output_path):
         "",
         "1. 以上结果是基于关键词相似度从个人知识库中检索出的最佳实践。",
         "2. 直接引用时请注意根据本案具体事实进行适配修改。",
-        "3. 如需扩充知识库，可将新的辩护词、模板放入 `templates/`  目录，然后重新构建索引。",
+        "3. 如需扩充知识库，可将新的辩护词、模板放入 `templates/` 或 `methodology-excellent-judgments/` 目录，然后重新构建索引。",
         "",
     ])
 

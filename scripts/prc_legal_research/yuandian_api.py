@@ -11,27 +11,23 @@ import os
 sys.path.insert(0, os.path.dirname(__file__))
 from config import API_KEY
 
-def _api_key():
-    return os.environ.get("YUANDIAN_API_KEY") or os.environ.get("CHINESELAW_API_KEY") or API_KEY
-
-
 BASE_URL = "https://open.chineselaw.com/open"
 
 HEADERS_JSON = {
     "accept": "application/json;charset=UTF-8",
     "Content-Type": "application/json",
-    "X-Api-Key": _api_key(),
+    "X-Api-Key": API_KEY,
 }
 
 HEADERS_GET = {
     "accept": "application/json;charset=UTF-8",
-    "X-Api-Key": _api_key(),
+    "X-Api-Key": API_KEY,
 }
 
 
 def _post(path, payload):
     """POST 请求封装，返回 data 字段，失败时返回 None 并打印错误"""
-    resp = requests.post(f"{BASE_URL}{path}", headers={**HEADERS_JSON, "X-Api-Key": _api_key()}, json=payload, timeout=30)
+    resp = requests.post(f"{BASE_URL}{path}", headers=HEADERS_JSON, json=payload, timeout=30)
     result = resp.json()
     if result.get("status") == "success":
         return result.get("data")
@@ -42,7 +38,7 @@ def _post(path, payload):
 
 def _get(path, params):
     """GET 请求封装，返回 data 字段，失败时返回 None 并打印错误"""
-    resp = requests.get(f"{BASE_URL}{path}", headers={**HEADERS_GET, "X-Api-Key": _api_key()}, params=params, timeout=30)
+    resp = requests.get(f"{BASE_URL}{path}", headers=HEADERS_GET, params=params, timeout=30)
     result = resp.json()
     if result.get("status") == "success":
         return result.get("data")

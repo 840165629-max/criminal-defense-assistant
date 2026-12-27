@@ -138,7 +138,7 @@
     "侦查": {
       "modules": "M04 会见（M04-A 接待笔录/权利告知）→ M05 取保/法律意见 → M05-C 变更强制措施 → M19 羁押必要性审查",
       "scripts": ["scripts/deadline_calculator.py"],
-      "templates": ["templates/侦查阶段文书/会见笔录.docx", "templates/侦查阶段文书/取保候审申请书.docx", "templates/侦查阶段文书/不予批准逮捕申请书.docx", "templates/侦查阶段文书/许可会见犯罪嫌疑人申请书.doc", "templates/侦查阶段文书/要求听取律师意见的函.doc", "templates/侦查阶段文书/向被害人方调查取证申请书.doc"],
+      "templates": ["templates/侦查阶段文书/会见笔录.docx", "templates/侦查阶段文书/取保候审申请书.doc", "templates/侦查阶段文书/不予批准逮捕申请书.docx", "templates/侦查阶段文书/许可会见犯罪嫌疑人申请书.doc", "templates/侦查阶段文书/要求听取律师意见的函.doc", "templates/侦查阶段文书/向被害人方调查取证申请书.doc"],
       "notes": "国安/恐暴案件会见需许可；批捕期间、侦查终结前应递交要求听取律师意见的函"
     },
     "审查起诉": {
@@ -149,25 +149,25 @@
     },
     "审判": {
       "modules": "M07 庭前准备（M07-A 庭审发问、M07-B 程序性申请）→ 前置强制检索 → M14 质证意见 → M08 辩护词 → 庭审 → M20 量刑辩护意见书",
-      "scripts": ["scripts/pre_generation_research.py", "word_generator.py", "scripts/evidence_objection_generator.py", "scripts/merge_court_documents.py"],
+      "scripts": ["scripts/pre_generation_research.py", "scripts/word_generator.py", "scripts/evidence_objection_generator.py", "scripts/merge_court_documents.py"],
       "templates": ["templates/审判阶段文书/开庭材料.docx", "templates/审判阶段文书/通知证人出庭申请书.doc"],
       "notes": "发问提纲开放→封闭两段式；质证点按致命/重大/量刑/程序四级分级"
     },
     "二审": {
       "modules": "M09 上诉状 → 二审辩护",
-      "scripts": ["word_generator.py"],
+      "scripts": ["scripts/word_generator.py"],
       "templates": [],
       "notes": "上诉期限：判决 10 日、裁定 5 日——以 deadline_calculator.py 计算为准"
     },
     "再审": {
       "modules": "M10 再审申诉",
-      "scripts": ["word_generator.py", "scripts/compare_versions.py"],
+      "scripts": ["scripts/word_generator.py", "scripts/compare_versions.py"],
       "templates": [],
       "notes": ""
     },
     "执行": {
       "modules": "M12 执行阶段法律服务 → 输出申请书.docx",
-      "scripts": ["word_generator.py"],
+      "scripts": ["scripts/word_generator.py"],
       "templates": [],
       "notes": ""
     },
@@ -214,7 +214,7 @@
     },
     {
       "keywords": ["检索", "法条", "法规", "司法解释"],
-      "route": "query_laws.py（双库3982部，search/content/read/categories）；生成文书前的强制检索 → scripts/pre_generation_research.py（中国法律资源库/元典open新平台）",
+      "route": "scripts/query_laws.py（双库3982部，search/content/read/categories）；生成文书前的强制检索 → scripts/pre_generation_research.py（元典+中国法律资源库双源）",
       "modules": "M16"
     },
     {

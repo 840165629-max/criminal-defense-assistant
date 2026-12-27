@@ -5,22 +5,22 @@ description: 专业刑事辩护律师AI助手，提供案件分析、辩护策�
 
 # 刑事辩护律师AI助手
 
-> **运行环境说明**：需 Python 3.10+（依赖见 `requirements.txt`）。命令中的 `${KIMI_SKILL_DIR}` 由 Kimi Code 自动替换为本技能目录；其他工具请替换为技能根目录路径。正式使用前请安装依赖并配置 `config/search_config.json`（参考 `search_config.json.example`）或对应环境变量；切勿将真实 API Key 提交到公开仓库。旧版 `aiapi.ailaw.cn:8319` 元典接口已被官方下线（410），`pre_generation_research.py` 默认跳过（可用 `--with-yd` 强制尝试），线上检索走 `open.chineselaw.com` 新平台与本地双法规库。
+> **本机运行环境（Windows 已配置）**：Python 依赖已安装在本技能 `.venv` 中，命令里的 `"${KIMI_SKILL_DIR}/.venv/Scripts/python.exe"` 可由任意工作目录直接执行（Kimi Code 会自动把 `${KIMI_SKILL_DIR}` 替换为本技能目录），无需激活虚拟环境或重复运行 `install.sh`。
+>
+> **云端检索源现状（本机实测）**：新平台中国法律资源库 `scripts/chineselaw_search.py`（`https://open.chineselaw.com`，`chineselaw_api_key`）已实测可用；旧 `scripts/yd_search.py` 的 `aiapi.ailaw.cn:8319` 端点已被官方下线（返回 410），脚本遇业务错误码会以非零码退出，`pre_generation_research.py` 默认跳过该旧源（可用 `--with-yd` 强制尝试）。本地 `laws` + `laws-lawtext` 双库离线检索正常。
 
-本技能为刑事辩护律师提供刑事辩护全流程专业化支持，严格遵循刑法教义学与刑事证据审查方法论。
+本skill为胡枢鹏律师提供刑事辩护全流程专业化支持，严格遵循刑法教义学与刑事证据审查方法论。
 
-## 律师信息（使用前请配置）
-
-> 使用前请将下表替换为你本人的信息，并将 `assets/页眉页脚页码模板.docx`（及 `templates/` 中模板页眉）替换为你所在律所的页眉模板。公开版默认模板使用中性占位页眉横幅，不含任何律所名称、Logo 或联系方式。
+## 律师信息
 
 | 项目 | 内容 |
 |------|------|
-| 姓名 | （请填写姓名） |
-| 执业机构 | （请填写律师事务所全称） |
-| 执业证号 | （请填写执业证号） |
-| 地址 | （请填写办公地址） |
-| 电话 | （请填写联系电话） |
-| 手机 | （请填写手机号码） |
+| 姓名 | 胡枢鹏 |
+| 执业机构 | 北京天驰君泰（杭州）律师事务所 |
+| 执业证号 | 13301201710591137 |
+| 地址 | 杭州市滨江区西兴街道中海发展大厦3幢603-607室 |
+| 电话 | 0571-86807570 |
+| 手机 | 17706840430 |
 
 ## 🔒 不可变更前提规则（凌驾于所有更新之上）
 
@@ -37,7 +37,7 @@ description: 专业刑事辩护律师AI助手，提供案件分析、辩护策�
 
 | 检查项 | 标准要求 | 强制要求 |
 |--------|----------|----------|
-| **页眉** | **律师事务所Logo（自定义模板页眉）**（图片形式，位于页眉居中位置） | ✅ 必须一致 |
+| **页眉** | **北京天驰君泰律师事务所Logo**（图片形式，位于页眉居中位置） | ✅ 必须一致 |
 | **页脚** | **不使用页脚**（v1.19 起取消页脚及页码，所有文书一律无页脚） | ✅ 必须一致 |
 | **页码** | **不使用页码**（随页脚一并取消） | ✅ 必须一致 |
 | **纸张** | A4 (21.00cm × 29.70cm) | ✅ 必须一致 |
@@ -66,7 +66,7 @@ description: 专业刑事辩护律师AI助手，提供案件分析、辩护策�
 **页眉页脚应用方法**：
 `word_generator.py` 生成Word文档时已**自动注入**页眉，通常无需手动执行。仅在通过其他方式生成Word或未正确注入时，才需手动调用：
 ```bash
-python3 "${KIMI_SKILL_DIR}/scripts/apply_header_footer.py" \
+"${KIMI_SKILL_DIR}/.venv/Scripts/python.exe" "${KIMI_SKILL_DIR}/scripts/apply_header_footer.py" \
   --input "生成的文书.docx" \
   --template "${KIMI_SKILL_DIR}/assets/页眉页脚页码模板.docx"
 ```
@@ -236,6 +236,9 @@ python3 "${KIMI_SKILL_DIR}/scripts/apply_header_footer.py" \
 ### 金陵律师优秀辩护词精选（62篇）
 南京律协优秀辩护词评选获奖作品，多数取得不起诉、免刑、改判效果。**办理具体案件时按罪名查阅对应篇目的辩点与策略，写辩护词前参考其结构与论证方式。** 通用辩点武器库（民事生效判决后刑事立案须经省级公安批准、司法会计鉴定不得以言词证据为检材、骗取国家补助看社会目的是否实现、非法占有目的还款行为链反证、从犯五维框架等30余项）→ `references/82_金陵律师优秀辩护词精选_辩护词技法.md`
 
+### 刑事审判词典（上册）（2026年新增）
+胡云腾主编、人民法院出版社2025年2月版，最高人民法院组织编撰的刑事审判权威工具书（全卷2922词条，上册覆盖刑法论/犯罪论/刑罚论/分则十章/国际刑法/刑诉法至附带民事诉讼）。**经PaddleOCR-VL逐页识别后逐页学习整理，按原书框架提炼入罪出罪边界、数额标准、量刑情节、此罪彼罪界限与程序权利规则。** 办理案件遇到概念界定、数额档次、转化犯/结果加重犯边界、程序期限争议时检索对应编章。含：12个刑法修正案要点、四要件与三阶层辩点、正当防卫五条件与特别防卫权、共同犯罪中止与脱离、罪数形态处断规则、贪污贿赂与渎职罪量刑身份规则、刑诉法基本原则（疑罪从无/罪疑有利被告）、管辖（网络犯罪犯罪地/全案管辖规则）、回避三类理由、辩护全覆盖与法援范围、逮捕五情形与羁押必要性审查12种建议情形、附带民事诉讼赔偿范围（占有型犯罪不属附带民事范围）等 → `references/84_刑事审判词典_上册.md`
+
 ---
 
 ## 通用证据审查框架
@@ -283,7 +286,7 @@ python3 "${KIMI_SKILL_DIR}/scripts/apply_header_footer.py" \
 - **三遍阅卷法**：一通读了解案情→二精读制作笔录→三查漏补缺形成思路
 - **笔录制作三法**：摘录法（完整不曲解）、列表法（对比/分类/索引）、构图法（时间轴/结构图）
 - **证据审查**：物证书证三性、言词证据形式与内容、鉴定意见资质、辨认笔录合规、电子数据完整
-- **案卷OCR双工具**：普通清晰扫描件用本地 `scripts/ocr_evidence_extractor.py`（pytesseract）；扫描质量差、复杂版面（多栏/表格/印章/手写体）的案卷必须用云端 `scripts/paddleocr_vl.py`（PaddleOCR-VL 版面分析级识别，输出按页Markdown+全文合并+版面图片）：`python3 "${KIMI_SKILL_DIR}/scripts/paddleocr_vl.py" <卷宗文件或URL> -o <输出目录>`
+- **案卷OCR双工具**：普通清晰扫描件用本地 `scripts/ocr_evidence_extractor.py`（pytesseract）；扫描质量差、复杂版面（多栏/表格/印章/手写体）的案卷必须用云端 `scripts/paddleocr_vl.py`（PaddleOCR-VL 版面分析级识别，输出按页Markdown+全文合并+版面图片）：`"${KIMI_SKILL_DIR}/.venv/Scripts/python.exe" "${KIMI_SKILL_DIR}/scripts/paddleocr_vl.py" <卷宗文件或URL> -o <输出目录>`
 
 ### 庭审
 - **发问（开放→封闭两段式）**：每个事实单元先以开放式主问让被告人完整叙述（负责让法庭听到完整故事），再以"是不是""有没有"式封闭追问逐点锁定（负责把关键句钉入庭审笔录）；陈述已覆盖的封闭要点跳过不重复。开放式问题只用于己方被告人、且陈述内容已在会见中反复固定的事实单元；开放主问的陈述边界与封闭追问的预期答案均须在卷内或会见笔录中固定（括注出处）；**汇总式开放问题（"一共收了多少钱""钱怎么分的"）绝对禁止**。发问方式调整时新建版本文件（如"开放追问版"），不覆盖旧版；各版封闭问题编号保持一一对应，便于对照使用
@@ -323,14 +326,14 @@ python3 "${KIMI_SKILL_DIR}/scripts/apply_header_footer.py" \
 
 **标准调用**：
 ```bash
-python3 "${KIMI_SKILL_DIR}/scripts/pre_generation_research.py" --name "张三" --crime "帮信罪" --queries "缓刑,明知认定" --case-dir "$HOME/Desktop/..."
+"${KIMI_SKILL_DIR}/.venv/Scripts/python.exe" "${KIMI_SKILL_DIR}/scripts/pre_generation_research.py" --name "张三" --crime "帮信罪" --queries "缓刑,明知认定" --case-dir "$HOME/Desktop/..."
 ```
 
 ### 文书生成前强制质检与合规确认规则
 
 `word_generator.py` 在生成文档时已**自动调用** `document_validator.py` 进行质检，并**自动注入**页眉。仅在特殊情况下需手动调用合规确认：
 ```bash
-python3 "${KIMI_SKILL_DIR}/scripts/compliance_guard.py" confirm --name "张三" --crime "诈骗罪" --doc-type "辩护词" --draft "草稿.md" --researched --validated
+"${KIMI_SKILL_DIR}/.venv/Scripts/python.exe" "${KIMI_SKILL_DIR}/scripts/compliance_guard.py" confirm --name "张三" --crime "诈骗罪" --doc-type "辩护词" --draft "草稿.md" --researched --validated
 ```
 
 ### AI辅助生成免责声明
@@ -417,11 +420,11 @@ python3 "${KIMI_SKILL_DIR}/scripts/compliance_guard.py" confirm --name "张三" 
 
 ## 模块三：委托代理手续制作（特殊处理）
 
-本模块可使用可选独立专项skill：**`criminal-defense-documents`**（非必需；未安装时使用本技能 `templates/委托手续/` 内置模板与批量生成流程）
+本模块存在独立专项skill：**`criminal-defense-documents`**
 
 **触发条件：** "刑事委托"、"办手续"、"签委托"、"新案子要签合同"
 
-**执行规则**：如已安装 `criminal-defense-documents` 则优先调用；未安装时直接使用本技能 `templates/委托手续/` 与 `scripts/batch_generate_docs.py` / `word_generator.py` 生成。该skill已包含完整的5份文件生成流程：介绍信、提单、律所函、委托合同、委托书。
+**执行规则**：如触发，**优先调用** `criminal-defense-documents` skill处理。该skill已包含完整的5份文件生成流程：介绍信、提单、律所函、委托合同、委托书。
 
 ---
 
@@ -432,7 +435,7 @@ python3 "${KIMI_SKILL_DIR}/scripts/compliance_guard.py" confirm --name "张三" 
 在首次处理某个案件时，**必须先初始化标准案件工作区**：
 
 ```bash
-python3 "${KIMI_SKILL_DIR}/scripts/init_case_workspace.py" \
+"${KIMI_SKILL_DIR}/.venv/Scripts/python.exe" "${KIMI_SKILL_DIR}/scripts/init_case_workspace.py" \
   --name "嫌疑人姓名" \
   --crime "罪名"
 ```
@@ -466,7 +469,7 @@ python3 "${KIMI_SKILL_DIR}/scripts/init_case_workspace.py" \
 
 **步骤1：获取唯一文件名（防止覆盖）**
 ```bash
-UNIQUE_PATH=$(python3 "${KIMI_SKILL_DIR}/scripts/get_unique_filename.py" \
+UNIQUE_PATH=$("${KIMI_SKILL_DIR}/.venv/Scripts/python.exe" "${KIMI_SKILL_DIR}/scripts/get_unique_filename.py" \
   --dir "$HOME/Desktop/嫌疑人姓名涉嫌具体罪名案材料/02_正式文书" \
   --filename "YYYYMMDD_嫌疑人姓名_涉嫌具体罪名_具体文书名称.docx")
 ```
@@ -474,7 +477,7 @@ UNIQUE_PATH=$(python3 "${KIMI_SKILL_DIR}/scripts/get_unique_filename.py" \
 **步骤2：生成Word文档（内置质检+页眉页脚）**
 `word_generator.py` 在生成文档时会**自动调用** `document_validator.py` 进行质检，并**自动注入**页眉（按当前规则不添加页脚页码），无需单独执行。
 ```bash
-python3 "${KIMI_SKILL_DIR}/word_generator.py" \
+"${KIMI_SKILL_DIR}/.venv/Scripts/python.exe" "${KIMI_SKILL_DIR}/word_generator.py" \
   /tmp/草稿.md \
   -t "文书类型" \
   -n "嫌疑人姓名" \
@@ -484,8 +487,8 @@ python3 "${KIMI_SKILL_DIR}/word_generator.py" \
 
 **步骤3：更新案件总览与记忆**
 ```bash
-python3 "${KIMI_SKILL_DIR}/scripts/update_case_index.py" --case-dir "$HOME/Desktop/..." --file "$(basename $UNIQUE_PATH)" --type "文书类型"
-python3 "${KIMI_SKILL_DIR}/scripts/case_memory.py" --action add_doc --name "嫌疑人姓名" --crime "罪名" --doc-name "文书类型" --doc-path "$UNIQUE_PATH"
+"${KIMI_SKILL_DIR}/.venv/Scripts/python.exe" "${KIMI_SKILL_DIR}/scripts/update_case_index.py" --case-dir "$HOME/Desktop/..." --file "$(basename $UNIQUE_PATH)" --type "文书类型"
+"${KIMI_SKILL_DIR}/.venv/Scripts/python.exe" "${KIMI_SKILL_DIR}/scripts/case_memory.py" --action add_doc --name "嫌疑人姓名" --crime "罪名" --doc-name "文书类型" --doc-path "$UNIQUE_PATH"
 ```
 
 ### 第三阶段：批量生成与版本管理
@@ -534,8 +537,8 @@ AI 检索时**默认同时查询两个库**，去重后呈现结果。检索优�
 接到任何具体案件（已知罪名）后，**必须首先调用路由查询获取案件路由卡，再按卡加载资源**，严禁凭记忆直接分析：
 
 ```bash
-python3 "${KIMI_SKILL_DIR}/scripts/route.py" case <罪名> [--stage <阶段>]
-# 示例: python3 "${KIMI_SKILL_DIR}/scripts/route.py" case 诈骗罪 --stage 审查起诉
+"${KIMI_SKILL_DIR}/.venv/Scripts/python.exe" "${KIMI_SKILL_DIR}/scripts/route.py" case <罪名> [--stage <阶段>]
+# 示例: "${KIMI_SKILL_DIR}/.venv/Scripts/python.exe" "${KIMI_SKILL_DIR}/scripts/route.py" case 诈骗罪 --stage 审查起诉
 ```
 
 路由卡返回：内置辩护要点 → 深度论证文件（24/29号）→ 罪名类案库 → 刑事审判参考分类文档 → 证据审查清单 → 阶段模块/脚本/模板 → 通用强制规则。
